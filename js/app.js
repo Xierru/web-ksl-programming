@@ -411,15 +411,19 @@
     const role = $("#modal-role", modal);
     const name = $("#modal-name", modal);
     const full = $("#modal-full", modal);
+    const bio   = $("#modal-bio", modal);  
     const meta = $("#modal-meta", modal);
     const closeButton = $(".modal__close", modal);
 
     let lastFocus = null;
     let closeTimer = 0;
+    let currentIndex = -1; 
 
-    const openMember = (id) => {
+        const openMember = (id) => {
       const member = memberById.get(id);
       if (!member) return;
+
+      currentIndex = members.findIndex((m) => m.id === id);
 
       lastFocus = document.activeElement;
       window.clearTimeout(closeTimer);
@@ -431,6 +435,7 @@
       if (role) role.textContent = (member.role || "Anggota").toUpperCase();
       if (name) name.textContent = member.name;
       if (full) full.textContent = member.full || "Anggota Divisi Programming";
+      if (bio)  bio.textContent  = member.bio  || "Kenalan langsung di grup WhatsApp divisi. Tanya apa saja — dari materi sampai error yang bikin pusing.";
       if (meta) meta.textContent = `PRG-${numberById.get(member.id) || "00"} / 2026`;
 
       modal.hidden = false;
@@ -454,12 +459,22 @@
       }, 320);
     };
 
+    const stepMember = (delta) => {
+      if (currentIndex < 0) return;
+      const next = (currentIndex + delta + members.length) % members.length;
+      openMember(members[next].id);
+    };
+
+    const prevBtn = $("#modal-prev", modal);
+    const nextBtn = $("#modal-next", modal);
+    if (prevBtn) prevBtn.addEventListener("click", () => stepMember(-1));
+    if (nextBtn) nextBtn.addEventListener("click", () => stepMember(1));
+
     document.addEventListener("click", (event) => {
       const trigger = event.target.closest("[data-member]");
       if (!trigger) return;
       openMember(trigger.dataset.member);
     });
-
     modal.addEventListener("click", (event) => {
       if (event.target.closest("[data-close]")) closeMember();
     });
