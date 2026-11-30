@@ -178,6 +178,16 @@ const MEMBERS = [
     alt: "Alud, anggota Divisi Programming KSL UNG.",
     bio: "ordinary with backstories.",
   },
+  {
+    id: "akbar",
+    name: "Akbar",
+    full: "Moh. Akbar Kamah",
+    role: "Anggota",
+    batch: "16",
+    photo: "assets/img/members/akbar.webp",
+    alt: "Akbar, anggota Divisi Programming KSL UNG.",
+    bio: "building things, one line at a time.",
+  },
 
   /* --- CONTOH TAMBAH ANGGOTA BARU ---
      Hapus tanda // di bawah, lalu isi datanya.
